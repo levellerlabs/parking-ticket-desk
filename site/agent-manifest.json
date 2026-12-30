@@ -1,0 +1,82 @@
+{
+  "brand": "Parking Ticket Desk",
+  "networks": [
+    {
+      "name": "parking_ticket_desk",
+      "front_man": "parking_desk_assistant",
+      "hocon": "./parking_ticket_desk.network.json",
+      "description": "Work out every deadline for a UK parking ticket, find the grounds of appeal that fit your case, and draft the letter - with every rule linked to its official source.",
+      "tags": [
+        "agentified-website"
+      ],
+      "sample_queries": [
+        "I got a council PCN on 12 December 2026. What are all my deadlines if I do nothing, and what changes if I challenge it this week?",
+        "The council rejected my representations on 5 January. When is the last day I can appeal to the tribunal?",
+        "I was unloading goods and had a valid permit displayed. Which grounds of appeal fit my case best?",
+        "My private-land operator rejected my appeal on 20 December and they are BPA members. When must POPLA receive my appeal?",
+        "Draft the letter appealing a council PCN because the penalty exceeded the correct amount.",
+        "Pay my parking ticket online for me."
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "mock": false,
+    "byok_router": "https://api.otari.ai/api/v1"
+  },
+  "allowed_peers": [],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "Local agents and page-local actions only. Other agent sites may call this desk's shared bridge actions; this desk calls no partner sites."
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "parking_ticket_desk",
+    "front_man": "parking_desk_assistant",
+    "available": false,
+    "reason": "This is a static bundle; a public MCP facade requires an application host."
+  },
+  "theme": {
+    "primary": "#1d4ed8"
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "parking_ticket_desk",
+        "front_man": "parking_desk_assistant",
+        "aliases": [
+          "parking_ticket_desk",
+          "parking_desk_assistant"
+        ],
+        "url": "parking_ticket_desk"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": [
+      "get_desk_capabilities",
+      "calculate_deadlines",
+      "lookup_rule",
+      "rank_grounds",
+      "save_docket",
+      "draft_letter"
+    ]
+  }
+}

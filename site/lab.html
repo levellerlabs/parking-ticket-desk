@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="robots" content="noindex">
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='3' fill='%231d4ed8'/%3E%3Ctext x='8' y='12' font-size='10' font-family='system-ui' font-weight='700' fill='white' text-anchor='middle'%3EP%3C/text%3E%3C/svg%3E">
+    <title>Parking Ticket Desk - conformance lab</title>
+    <style>
+      :root { color-scheme: light; }
+      * { box-sizing: border-box; }
+      body {
+        margin: 0; padding: 32px 20px 64px; font: 16px/1.55 system-ui, sans-serif;
+        background: #f6f7fb; color: #17203a;
+      }
+      main { max-width: 880px; margin: 0 auto; }
+      h1 { font-size: 24px; margin: 0 0 4px; }
+      p.lead { margin: 0 0 24px; color: #4b5568; }
+      .row {
+        display: flex; gap: 12px; align-items: baseline;
+        padding: 10px 14px; margin: 0 0 8px; border-radius: 10px;
+        background: #fff; border: 1px solid #dfe3ee;
+      }
+      .row button {
+        flex: none; font: inherit; cursor: pointer; border-radius: 8px;
+        border: 1px solid #cbd2e2; background: #eef1f9; padding: 3px 10px;
+      }
+      .name { flex: none; width: 230px; font-weight: 600; }
+      .state { flex: none; width: 70px; font-weight: 700; }
+      .state.pass { color: #0a7d38; }
+      .state.fail { color: #b42318; }
+      .state.run { color: #8a6100; }
+      .detail { color: #4b5568; font-size: 14px; overflow-wrap: anywhere; }
+      #summary { margin: 18px 0 0; font-weight: 600; }
+      footer { margin-top: 28px; color: #6b7386; font-size: 14px; }
+      footer a { color: #1d4ed8; }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>Conformance lab</h1>
+      <p class="lead">
+        Self-audit of this desk's published agent surfaces. Every check runs in your
+        browser against this site's own files: no network calls leave the page except
+        same-origin fetches of those files, and no key or personal data is involved.
+      </p>
+      <div id="rows"></div>
+      <p id="summary">Running checks...</p>
+      <footer>
+        <p>
+          Parking Ticket Desk is a UK parking-ticket deadline and appeal-letter desk.
+          General information, not legal advice. The deterministic rules engine lives in
+          <code>rules.js</code> with the source of every quoted rule; the full audit
+          definition lives in <code>lab.js</code> next to this page.
+        </p>
+        <p><a href="./index.html">Back to the desk</a></p>
+      </footer>
+    </main>
+    <script type="module" src="./lab.js"></script>
+  </body>
+</html>

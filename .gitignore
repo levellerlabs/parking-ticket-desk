@@ -1,0 +1,5 @@
+vendor-agentic-web/
+node_modules/
+BUILD_PLAN.md
+*.bak
+*.log

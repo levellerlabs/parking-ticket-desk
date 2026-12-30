@@ -1,0 +1,18 @@
+{
+  "protocol": "nsdeploy-link/v1",
+  "exports": [
+    {
+      "network": "parking_ticket_desk",
+      "front_man": "parking_desk_assistant",
+      "aliases": [
+        "parking_ticket_desk",
+        "parking_desk_assistant"
+      ],
+      "url": "parking_ticket_desk"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}

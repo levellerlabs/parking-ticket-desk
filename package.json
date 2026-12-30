@@ -1,0 +1,10 @@
+{
+  "name": "parking-ticket-desk-rules",
+  "version": "0.2.0",
+  "description": "Deterministic UK parking-ticket deadline and grounds engine (council PCN + private land lanes)",
+  "type": "module",
+  "license": "MIT",
+  "scripts": {
+    "test": "node --test test/rules.test.js test/desk.test.js test/page.test.js test/bridge.test.js"
+  }
+}

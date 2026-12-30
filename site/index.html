@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="en-GB">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='3' fill='%231d4ed8'/%3E%3Ctext x='8' y='12' font-size='10' font-family='system-ui' font-weight='700' fill='white' text-anchor='middle'%3EP%3C/text%3E%3C/svg%3E">
+    <title>Parking Ticket Desk - deadlines, grounds and letters for UK parking penalties</title>
+    <meta name="description" content="Work out your council PCN or private parking charge deadlines, check appeal grounds, and draft representations or appeal letters. Unofficial information from published rules; runs in your browser.">
+    <link rel="stylesheet" href="page.css">
+    <link rel="stylesheet" href="assistant.css">
+    <script type="module" src="page.js"></script>
+    <script type="module" src="site.js"></script>
+  </head>
+  <body>
+    <header class="hero">
+      <h1>Parking Ticket Desk</h1>
+      <p class="tagline">Deadline board, appeal grounds and letter drafts for council PCNs and private-land
+        parking charges in England and Wales. Everything is calculated in your browser from published rules;
+        each rule links to its official source.</p>
+      <p class="disclaimer"><strong>Unofficial information.</strong> This desk applies the published rules of the
+        Traffic Penalty Tribunal, POPLA, the IAS and gov.uk guidance to the dates you enter. It is not legal
+        advice and it is not affiliated with any authority. Always check your own notice and letter: named
+        dates on them override the general windows here.</p>
+    </header>
+
+    <main>
+      <section id="step-lane" class="card" aria-labelledby="lane-heading">
+        <h2 id="lane-heading">1. What kind of ticket?</h2>
+        <div class="lane-grid" role="radiogroup" aria-label="Ticket lane">
+          <label class="lane-card"><input type="radio" name="lane" value="council" checked>
+            <span><strong>Council PCN</strong><br>council, TfL or London authority Penalty Charge Notice</span></label>
+          <label class="lane-card"><input type="radio" name="lane" value="private_bpa">
+            <span><strong>Private land (BPA)</strong><br>operator is a British Parking Association member; appeals go to POPLA</span></label>
+          <label class="lane-card"><input type="radio" name="lane" value="private_ipc">
+            <span><strong>Private land (IPC)</strong><br>operator is an International Parking Community member; appeals go to the IAS</span></label>
+        </div>
+      </section>
+
+      <section id="step-dates" class="card" aria-labelledby="dates-heading">
+        <h2 id="dates-heading">2. Your dates</h2>
+        <p class="hint">Enter what your notice or letters say. Leave blank whatever has not happened yet;
+          the board starts from the stage you have reached.</p>
+        <form id="docket-form">
+          <div class="field">
+            <label for="f-pcn-issued">Date the PCN was issued or served <span class="req">(required)</span></label>
+            <input type="date" id="f-pcn-issued" name="pcnIssued" required>
+          </div>
+          <div class="field council-only">
+            <label for="f-pcn-postal">How was it served?</label>
+            <select id="f-pcn-postal" name="pcnPostal">
+              <option value="no">Handed to the driver or fixed to the vehicle</option>
+              <option value="yes">Sent by post</option>
+            </select>
+          </div>
+          <div class="field council-only">
+            <label for="f-challenged">Date you made an informal challenge (if you did)</label>
+            <input type="date" id="f-challenged" name="challengedOn">
+          </div>
+          <div class="field council-only">
+            <label for="f-reps">Date you made formal representations (if you did)</label>
+            <input type="date" id="f-reps" name="representationsMadeOn">
+          </div>
+          <div class="field council-only">
+            <label for="f-nor">Date you received the Notice of Rejection (if you did)</label>
+            <input type="date" id="f-nor" name="norReceivedOn">
+          </div>
+          <div class="field council-only">
+            <label for="f-appeal-made">Date you appealed to the tribunal (if you did)</label>
+            <input type="date" id="f-appeal-made" name="appealMadeOn">
+          </div>
+          <div class="field council-only">
+            <label for="f-appeal-outcome">Tribunal outcome so far</label>
+            <select id="f-appeal-outcome" name="appealOutcome">
+              <option value="pending">Not decided yet</option>
+              <option value="allowed">Appeal allowed</option>
+              <option value="dismissed">Appeal dismissed</option>
+            </select>
+          </div>
+          <div class="field private-only">
+            <label for="f-op-rejection">Date the operator rejected your appeal (if they did)</label>
+            <input type="date" id="f-op-rejection" name="operatorRejectionOn">
+          </div>
+          <div class="field private-only">
+            <label for="f-op-appealed">Date you appealed to the operator (if you did)</label>
+            <input type="date" id="f-op-appealed" name="operatorAppealedOn">
+          </div>
+          <div class="field private-only">
+            <label for="f-paid">Have you paid the charge?</label>
+            <select id="f-paid" name="paidAlready">
+              <option value="no">No</option>
+              <option value="yes">Yes</option>
+            </select>
+            <p class="hint" id="paid-hint" hidden>Paid charges generally cannot be appealed; the desk will
+              show what payment closed.</p>
+          </div>
+          <button type="submit" id="build-board">Build my deadline board</button>
+          <p id="board-error" class="error" role="alert" hidden></p>
+        </form>
+      </section>
+
+      <section id="step-board" class="card" hidden aria-labelledby="board-heading">
+        <h2 id="board-heading">3. Your deadline board</h2>
+        <p class="hint" id="board-meta"></p>
+        <table id="board-table">
+          <thead><tr><th>Stage</th><th>Due</th><th>Status</th><th>What it means</th></tr></thead>
+          <tbody id="board-body"></tbody>
+        </table>
+        <p class="hint">Every due date links to the rule it comes from. Dates already past are kept so you can
+          see where you are; a stage you missed is not necessarily the end - the next stage may still be open.</p>
+      </section>
+
+      <section id="step-grounds" class="card" aria-labelledby="grounds-heading">
+        <h2 id="grounds-heading">4. Grounds checker</h2>
+        <p class="hint">Describe in your own words what happened. The desk matches your description against the
+          Traffic Penalty Tribunal's statutory grounds (council lane). For private land it points you at the
+          operator's code of practice instead - there is no statutory grounds list.</p>
+        <label for="facts" class="visually-hidden">Describe what happened</label>
+        <textarea id="facts" rows="4" placeholder="For example: I was parked in a bay with a broken and unclear sign, and returned within the free 10 minute grace period."></textarea>
+        <button id="rank-grounds" type="button">Check grounds</button>
+        <p id="grounds-error" class="error" role="alert" hidden></p>
+        <div id="grounds-result" hidden></div>
+      </section>
+
+      <section id="step-letter" class="card" aria-labelledby="letter-heading">
+        <h2 id="letter-heading">5. Draft a letter</h2>
+        <div class="field">
+          <label for="letter-recipient">Letter type</label>
+          <select id="letter-recipient"></select>
+        </div>
+        <div class="field">
+          <label for="letter-addressee">Who it goes to (authority, operator or appeals service)</label>
+          <input type="text" id="letter-addressee" maxlength="120" placeholder="For example: Manchester City Council parking services">
+        </div>
+        <div class="field">
+          <label for="letter-summary">Your grounds in short (this goes in the letter)</label>
+          <textarea id="letter-summary" rows="3" maxlength="2000"></textarea>
+        </div>
+        <div id="letter-grounds-picker" hidden>
+          <p class="hint">Pick the grounds for your representations (from the checker above):</p>
+          <div id="ground-checkboxes" class="ground-picker"></div>
+        </div>
+        <button id="draft-letter" type="button">Draft the letter</button>
+        <p id="letter-error" class="error" role="alert" hidden></p>
+        <div id="letter-result" hidden>
+          <pre id="letter-preview"></pre>
+          <div class="letter-actions">
+            <button id="copy-letter" type="button">Copy letter text</button>
+            <button id="clear-letter" type="button">Clear letter</button>
+            <button id="clear-docket" type="button">Clear everything</button>
+          </div>
+          <p class="hint" id="letter-privacy-note"></p>
+        </div>
+      </section>
+
+      <section id="step-private" class="card" aria-labelledby="private-heading">
+        <h2 id="private-heading">Reference details (optional, never leaves this browser)</h2>
+        <p class="hint">These fill the bracketed placeholders in your letter at the moment you copy it. They are
+          stored only in this browser's local storage and are never sent to the assistant, its model, or any
+          server. Leave them empty to keep the placeholders and fill them by hand.</p>
+        <div class="private-grid">
+          <div class="field"><label for="p-reg">Vehicle registration</label><input id="p-reg" type="text" autocomplete="off"></div>
+          <div class="field"><label for="p-pcn">PCN number</label><input id="p-pcn" type="text" autocomplete="off"></div>
+          <div class="field"><label for="p-location">Location</label><input id="p-location" type="text" autocomplete="off"></div>
+          <div class="field"><label for="p-popla">POPLA verification code (BPA lane, if you have one)</label><input id="p-popla" type="text" autocomplete="off"></div>
+        </div>
+      </section>
+
+      <section id="step-rules" class="card" aria-labelledby="rules-heading">
+        <h2 id="rules-heading">The rules this desk applies</h2>
+        <div class="field">
+          <label for="rule-topic">Rule topic</label>
+          <select id="rule-topic"></select>
+        </div>
+        <div id="rule-result" hidden></div>
+      </section>
+
+      <!-- Assistant mount. ids are used by site.js and the runtime. -->
+      <section id="assistant" class="assistant" aria-labelledby="assistant-heading">
+        <h2 id="assistant-heading">Ask the desk assistant</h2>
+        <p>Optional helper: ask follow-up questions about your lane, stage or a rule in plain language. The
+          assistant uses the same sourced rules as the page above.</p>
+        <p class="assistant-note">Your messages and this page's data go to the AI provider and key you choose in
+          the settings below. Without a key the assistant stays off and every feature on this page still works:
+          the board, the grounds checker, the rules library and the letter drafts do not need it.</p>
+        <p id="assistant-status" role="status">Connecting the assistant... If this message stays, the assistant
+          could not load. You can still use the page directly.</p>
+        <div id="agent-app">
+          <div data-ns-slot="header"></div>
+          <div class="assistant-panels">
+            <div data-ns-slot="chat"></div>
+            <div data-ns-slot="agents"></div>
+          </div>
+          <div data-ns-slot="settings"></div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <p>Parking Ticket Desk - unofficial tool, runs in your browser, no account, no analytics.
+        Rules captured December 2026; see each rule's source link for the current official wording.</p>
+    </footer>
+  </body>
+</html>
